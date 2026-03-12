@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection - DR Detection System</title>
+    <link rel="stylesheet" href="home-styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="#3182ce" stroke-width="3" fill="#ebf8ff"/>
+                    <circle cx="20" cy="20" r="8" fill="#3182ce"/>
+                    <circle cx="20" cy="20" r="4" fill="#fff"/>
+                </svg>
+                <span>DR Detection</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="detection.html" class="active">Detection</a></li>
+                <li><a href="history.html">History</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="detection-container">
+        <div class="detection-header">
+            <h1>Retinal Image Analysis</h1>
+            <p>Upload a retinal fundus image for diabetic retinopathy detection</p>
+        </div>
+
+        <div class="detection-content">
+            <!-- Patient Information Form -->
+            <div class="patient-form-card">
+                <h2>Patient Information</h2>
+                <form id="patientForm">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name *</label>
+                        <input type="text" id="patientName" required placeholder="Enter patient name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientAge">Age *</label>
+                            <input type="number" id="patientAge" required placeholder="Age" min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientGender">Gender *</label>
+                            <select id="patientGender" required>
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientId">Patient ID (Optional)</label>
+                        <input type="text" id="patientId" placeholder="Enter patient ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes (Optional)</label>
+                        <textarea id="notes" placeholder="Additional notes or observations" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Image Upload Section -->
+            <div class="upload-card">
+                <h2>Upload Retinal Image</h2>
+                <div id="dropArea" class="drop-area">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <path d="M40 10 L40 50 M20 30 L40 10 L60 30" stroke="#3182ce" stroke-width="4" fill="none"/>
+                        <rect x="15" y="55" width="50" height="5" fill="#3182ce"/>
+                    </svg>
+                    <p class="drop-text">Drag & Drop image here</p>
+                    <p class="drop-or">or</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <label for="fileInput" class="upload-btn">Choose Image</label>
+                </div>
+                <div id="imagePreview" class="image-preview"></div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="analyzeBtn" class="btn btn-primary btn-large" disabled>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="margin-right: 8px;">
+                    <circle cx="10" cy="10" r="8" stroke="white" stroke-width="2"/>
+                    <path d="M10 6 L10 10 L14 10" stroke="white" stroke-width="2"/>
+                </svg>
+                Analyze Image
+            </button>
+            <button id="resetBtn" class="btn btn-secondary btn-large">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="margin-right: 8px;">
+                    <path d="M4 10 A6 6 0 1 1 16 10" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M4 10 L4 4 L10 10" fill="currentColor"/>
+                </svg>
+                Reset
+            </button>
+        </div>
+
+        <!-- Processing Indicator -->
+        <div id="processing" class="processing-indicator hidden">
+            <div class="spinner-large"></div>
+            <p>Analyzing retinal image...</p>
+            <p class="processing-subtitle">This may take a few seconds</p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultSection" class="result-section hidden">
+            <div class="result-card">
+                <h2>Analysis Results</h2>
+                <div id="resultContent" class="result-content">
+                    <!-- Results will be inserted here -->
+                </div>
+                <button id="saveBtn" class="btn btn-primary btn-large">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="margin-right: 8px;">
+                        <rect x="4" y="3" width="12" height="14" stroke="white" stroke-width="2" fill="none"/>
+                        <path d="M7 3 L7 7 L13 7 L13 3" fill="white"/>
+                    </svg>
+                    Save to History
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Diabetic Retinopathy Detection System | MIT College Project</p>
+        </div>
+    </footer>
+
+    <script src="detection.js"></script>
+</body>
+</html>
